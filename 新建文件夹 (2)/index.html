@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>林一 · 金融工程 · AI 应用开发</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --primary: #1e3c72;
+      --primary-light: #2a5298;
+      --accent: #f39c12;
+      --bg: #f9fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+      --radius: 24px;
+      --radius-sm: 14px;
+      --transition: 0.2s ease;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      --max-width: 1200px;
+      --nav-height: 70px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --border: #334155;
+        --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+        --primary: #3b82f6;
+        --primary-light: #60a5fa;
+        --accent: #fbbf24;
+      }
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+      padding-top: var(--nav-height);
+      scroll-behavior: smooth;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* 导航 */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 100;
+      transition: background 0.2s, border 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .navbar .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .navbar .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .navbar .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .navbar .nav-links a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .navbar .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .navbar .actions button {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: 0.15s;
+      background: var(--bg);
+    }
+    .navbar .actions button:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .navbar .actions .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 40px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    @media (max-width: 700px) {
+      .navbar .nav-links { display: none; }
+      .navbar .brand { font-size: 1rem; }
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      margin-bottom: 28px;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.12);
+    }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title span {
+      background: var(--primary);
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--bg);
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      margin: 3px 4px 3px 0;
+      transition: 0.1s;
+    }
+    .tag-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mt-2 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 8px; }
+    .text-muted { color: var(--text-secondary); font-size: 0.9rem; }
+
+    /* hero */
+    .hero {
+      padding: 20px 0 10px;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(145deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .sub {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin: 8px 0 16px;
+    }
+    .hero .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      margin: 16px 0 10px;
+    }
+    .hero .contact-row a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero .contact-row a:hover { color: var(--primary); }
+    .hero .tags {
+      margin: 16px 0 8px;
+    }
+
+    /* 亮点成果 */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin: 12px 0 4px;
+    }
+    .highlight-item {
+      background: var(--bg);
+      padding: 18px 16px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--accent);
+    }
+    .highlight-item .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: 0.15s;
+      font-family: var(--font);
+    }
+    .tabs button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tabs button:hover { color: var(--primary); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeUp 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0.4; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .project-card {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      transition: 0.15s;
+      margin-bottom: 18px;
+    }
+    .project-card:hover {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+    .project-card .title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .project-card .meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 4px 0 8px;
+    }
+    .skill-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+    }
+    .skill-bar .label {
+      width: 100px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .skill-bar .track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .skill-bar .track .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 20px;
+      width: 0%;
+    }
+
+    /* 打印 */
+    @media print {
+      body { padding-top: 0; background: white; }
+      .navbar, .actions, .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+      .container { max-width: 100%; padding: 0 12px; }
+      .project-card { background: #f5f7fa; }
+      .highlight-item { background: #f0f2f5; }
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .hero h1 { font-size: 2.0rem; }
+      .section-title { font-size: 1.4rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* 返回顶部 */
+    .back-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 0.85rem;
+    }
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .back-top:hover { background: var(--primary-light); }
+    .footer {
+      text-align: center;
+      padding: 30px 0 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" role="navigation">
+    <div class="brand">林一 · 金融工程</div>
+    <div class="nav-links">
+      <a href="#highlights">成果</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#education">教育</a>
+    </div>
+    <div class="actions">
+      <button onclick="window.print()" aria-label="打印">🖨️ 打印</button>
+      <button class="icon-btn" id="themeToggle" aria-label="切换深色模式">🌓</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="card hero" id="hero">
+      <div class="flex-between">
+        <div>
+          <h1>林一</h1>
+          <div class="sub">金融工程 · AI 应用开发 · 量化探索者</div>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag tag-primary">📌 可立即到岗</span>
+          <span class="tag">🎓 2026–2030</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <a href="tel:+8613800000000">📞 +86 138-0000-0000</a>
+        <a href="#" id="emailLink">📧 linyi@email.com</a>
+        <a href="#">🐙 github.com/linyi-ai</a>
+        <a href="#">🔗 linyi.ai</a>
+        <a href="#">💼 linkedin.com/in/linyi-finance</a>
+      </div>
+      <div class="tags">
+        <span class="tag">#AI应用开发</span>
+        <span class="tag">#Python量化</span>
+        <span class="tag">#RAG知识库</span>
+        <span class="tag">#金融科技</span>
+        <span class="tag">#Prompt Engineering</span>
+        <span class="tag">#全栈开发</span>
+      </div>
+      <p style="margin-top: 14px; color: var(--text-secondary);">金融工程在读，擅长将 AI 工具链落地于金融场景。7×24 自动化工作流、知识库系统、口语陪练机器人等项目经验。热爱构建高价值工具，善于量化成果。</p>
+    </section>
+
+    <!-- 亮点成果 -->
+    <section id="highlights">
+      <div class="section-title"><span></span> 亮点成果</div>
+      <div class="highlight-grid" id="highlightsGrid"></div>
+    </section>
+
+    <!-- 经历 Tabs -->
+    <section id="experience">
+      <div class="section-title"><span></span> 经历</div>
+      <div class="card">
+        <div class="tabs" role="tablist" id="expTabs">
+          <button role="tab" aria-selected="true" data-tab="exp1">项目/实习</button>
+          <button role="tab" aria-selected="false" data-tab="exp2">校园</button>
+        </div>
+        <div id="exp1" class="tab-content active" role="tabpanel"></div>
+        <div id="exp2" class="tab-content" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 项目 Tabs -->
+    <section id="projects">
+      <div class="section-title"><span></span> 项目</div>
+      <div class="card">
+        <div class="tabs" role="tablist" id="projectTabs">
+          <button role="tab" aria-selected="true" data-tab="proj1">AI 应用</button>
+          <button role="tab" aria-selected="false" data-tab="proj2">工具/创作</button>
+        </div>
+        <div id="proj1" class="tab-content active" role="tabpanel"></div>
+        <div id="proj2" class="tab-content" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 技能矩阵 -->
+    <section id="skills">
+      <div class="section-title"><span></span> 技能矩阵</div>
+      <div class="card" id="skillsContainer"></div>
+    </section>
+
+    <!-- 教育与证书 -->
+    <section id="education">
+      <div class="section-title"><span></span> 教育 & 证书</div>
+      <div class="card" id="eduContainer"></div>
+    </section>
+
+    <div class="footer">
+      © 2026 林一 · 更新于 2026.08 · 设计简洁
+    </div>
+  </main>
+
+  <button class="back-top" id="backTop">⬆ 顶部</button>
+
+  <script>
+    // ===== 数据 =====
+    const resume = {
+      highlights: [
+        { num: '30+', label: '金融从业者试用资讯工作流' },
+        { num: '2,300+', label: '碎片信息向量化整理' },
+        { num: '1,200+', label: '口语陪练对话轮次' },
+        { num: '8,000+', label: '个人网站累计访问' },
+        { num: '92%', label: '资讯筛选准确率' }
+      ],
+      experiences: {
+        exp1: [
+          { title: 'AI 智能资讯聚合与推送工作流', org: '独立开发者', time: '2026.04 – 至今', desc: 'Python爬虫 + LLM摘要 + 企业微信机器人，7×24监测12信息源，延迟<3min，封装低代码模板。' },
+          { title: '个人知识库与「微信收藏整理」系统', org: '独立开发者', time: '2025.10 – 至今', desc: 'FastGPT+OneAPI，清洗2300+碎片，检索效率提升70%，开源获80+ star。' },
+          { title: 'AI 驱动的口语陪练与发音评测系统', org: '项目负责人', time: '2025.07 – 2025.12', desc: 'Whisper+GPT-4+TTS，6金融职场场景，1200+轮次，用户流畅度提升35%，获校一等奖。' }
+        ],
+        exp2: [
+          { title: '个人网站与 AI 工具集「LinyiLab」', org: '全栈开发', time: '2025.03 – 至今', desc: 'React+Flask+Nginx，内置三款AI工具，月活600+，LCP<1.5s，SEO首页。' },
+          { title: 'AI 音乐生成与编曲辅助工具', org: '创作者', time: '2025.06 – 2025.09', desc: 'Suno/Udio+本地处理，15首原创，3首被校内团队采用，播放量2w+。' },
+          { title: 'AI 辅助小游戏生成器', org: '独立开发者', time: '2025.04 – 2025.08', desc: 'GPT-4生成HTML5游戏，成功率55%→85%，月均使用400+次。' }
+        ]
+      },
+      projects: {
+        proj1: [
+          { name: '智能资讯聚合工作流', tech: 'Python, LLM API, 爬虫', result: '30+试用，92%准确率，节省1.5h/日', link: '#' },
+          { name: '个人知识库系统', tech: 'FastGPT, OneAPI, 向量检索', result: '2300+条目，检索效率↑70%，开源80+star', link: '#' },
+          { name: '口语陪练机器人', tech: 'Whisper, GPT-4, TTS', result: '1200+轮次，流畅度↑35%，校一等奖', link: '#' }
+        ],
+        proj2: [
+          { name: 'LinyiLab 工具集', tech: 'React, Flask, Nginx', result: '月活600+，LCP<1.5s，SEO首页', link: '#' },
+          { name: 'AI 音乐生成编曲', tech: 'Suno, Udio, 音频处理', result: '15首原创，播放量2w+', link: '#' },
+          { name: '小游戏生成器', tech: 'GPT-4, HTML5', result: '成功率85%，月均400+次', link: '#' }
+        ]
+      },
+      skills: [
+        { label: 'Python (NumPy/Pandas)', level: 85 },
+        { label: 'LLM API 应用', level: 90 },
+        { label: 'RAG / 知识库', level: 80 },
+        { label: 'SQL / 数据爬取', level: 75 },
+        { label: 'HTML/CSS/JS', level: 80 },
+        { label: '金融基础 (CAPM/BSM)', level: 70 }
+      ],
+      education: {
+        school: '南京林业大学 · 金融工程 本科（在读）',
+        time: '2026.09 – 2030.06',
+        courses: '金融市场学, 量化投资, 金融风险管理, 统计学, Python金融分析',
+        awards: '专业前8%, 新生奖学金, AI创新实践一等奖, 全国编程挑战赛华东区二等奖',
+        certs: 'CET-6 580, CFA一级备考中(2027.06), 微软AI Fundamentals认证(待补)'
+      }
+    };
+
+    // ===== 渲染函数 =====
+    function renderHighlights() {
+      const grid = document.getElementById('highlightsGrid');
+      grid.innerHTML = resume.highlights.map(h => `
+        <div class="highlight-item"><div class="num">${h.num}</div><div>${h.label}</div></div>
+      `).join('');
+    }
+
+    function renderExperiences() {
+      const exp1 = document.getElementById('exp1');
+      const exp2 = document.getElementById('exp2');
+      exp1.innerHTML = resume.experiences.exp1.map(e => `
+        <div class="project-card"><div class="title">${e.title}</div><div class="meta">${e.org} · ${e.time}</div><div>${e.desc}</div></div>
+      `).join('');
+      exp2.innerHTML = resume.experiences.exp2.map(e => `
+        <div class="project-card"><div class="title">${e.title}</div><div class="meta">${e.org} · ${e.time}</div><div>${e.desc}</div></div>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const proj1 = document.getElementById('proj1');
+      const proj2 = document.getElementById('proj2');
+      proj1.innerHTML = resume.projects.proj1.map(p => `
+        <div class="project-card"><div class="title">${p.name}</div><div class="meta">${p.tech}</div><div>${p.result} <a href="${p.link}">🔗</a></div></div>
+      `).join('');
+      proj2.innerHTML = resume.projects.proj2.map(p => `
+        <div class="project-card"><div class="title">${p.name}</div><div class="meta">${p.tech}</div><div>${p.result} <a href="${p.link}">🔗</a></div></div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skillsContainer');
+      container.innerHTML = resume.skills.map(s => `
+        <div class="skill-bar"><span class="label">${s.label}</span><div class="track"><div class="fill" style="width:${s.level}%"></div></div><span style="font-size:0.8rem;color:var(--text-secondary)">${s.level}%</span></div>
+      `).join('');
+    }
+
+    function renderEducation() {
+      const el = document.getElementById('eduContainer');
+      el.innerHTML = `
+        <div><strong>${resume.education.school}</strong> · ${resume.education.time}</div>
+        <div class="text-muted">主修：${resume.education.courses}</div>
+        <div class="mt-2">🏅 ${resume.education.awards}</div>
+        <div class="mt-2">📜 ${resume.education.certs}</div>
+      `;
+    }
+
+    // ===== Tabs 控制 =====
+    function initTabs() {
+      document.querySelectorAll('.tabs').forEach(tabGroup => {
+        const btns = tabGroup.querySelectorAll('button');
+        btns.forEach(btn => {
+          btn.addEventListener('click', function() {
+            const parent = this.closest('.card');
+            const targetId = this.dataset.tab;
+            // 更新按钮状态
+            btns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+            this.classList.add('active');
+            this.setAttribute('aria-selected', 'true');
+            // 更新内容
+            parent.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            const target = parent.querySelector(`#${targetId}`);
+            if (target) target.classList.add('active');
+          });
+          // 键盘支持
+          btn.addEventListener('keydown', (e) => {
+            const parent = this.closest('.tabs');
+            const buttons = Array.from(parent.querySelectorAll('button'));
+            const idx = buttons.indexOf(this);
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              const next = buttons[(idx + 1) % buttons.length];
+              if (next) next.click();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              const prev = buttons[(idx - 1 + buttons.length) % buttons.length];
+              if (prev) prev.click();
+            }
+          });
+        });
+      });
+    }
+
+    // ===== 交互：深浅色、返回顶部、邮箱防爬 =====
+    function initTheme() {
+      const btn = document.getElementById('themeToggle');
+      btn.addEventListener('click', () => {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        if (current === 'dark') {
+          html.removeAttribute('data-theme');
+          btn.textContent = '🌓';
+        } else {
+          html.setAttribute('data-theme', 'dark');
+          btn.textContent = '☀️';
+        }
+      });
+      // 跟随系统
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+      if (darkMedia.matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      }
+      darkMedia.addEventListener('change', (e) => {
+        if (e.matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          btn.textContent = '☀️';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          btn.textContent = '🌓';
+        }
+      });
+    }
+
+    function initBackTop() {
+      const btn = document.getElementById('backTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+      });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    function initEmail() {
+      const link = document.getElementById('emailLink');
+      const user = 'linyi';
+      const domain = 'email.com';
+      link.href = `mailto:${user}@${domain}`;
+      link.textContent = `📧 ${user}@${domain}`;
+    }
+
+    // ===== 启动 =====
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHighlights();
+      renderExperiences();
+      renderProjects();
+      renderSkills();
+      renderEducation();
+      initTabs();
+      initTheme();
+      initBackTop();
+      initEmail();
+    });
+  </script>
+</body>
+</html>
